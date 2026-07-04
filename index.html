@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#F4F4F1">
+<title>学习记录 · Kinesiska</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* ============ tokens ============ */
+body{
+  --paper:#F4F4F1;
+  --card:#FBFBF9;
+  --ink:#191A1C;
+  --muted:#7C7E82;
+  --line:#DCDCD4;
+  --accent:#46525E;          /* grafitblå – startläget */
+  --accent-deep:#2E3841;
+  --red:#B3271E;
+  --red-deep:#8C1D15;
+  --gold:#C19A2E;
+  --h1:#D3DAE0;--h2:#A8B6C2;--h3:#71889A;--h4:#46525E;
+  --seal-font:'Noto Serif SC',serif;
+}
+/* ---- upplåsta lager ---- */
+body.u1{--accent:#B3271E;--accent-deep:#8C1D15;
+  --h1:#F0CFC9;--h2:#E09A8E;--h3:#C75A4A;--h4:#8C1D15;}
+body.u6{
+  --paper:#171114;--card:#211820;--ink:#EDE2D2;--muted:#9C8F84;
+  --line:#3B2E2C;--accent:#D4483C;--accent-deep:#B3271E;
+  --h1:#43262380;--h2:#7A2E25;--h3:#B3402F;--h4:#E05A44;
+}
+body.u6{--card:#1F171A;}
+
+/* ============ bas ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-feature-settings:"tnum";
+  line-height:1.45;
+  transition:background-color .9s ease,color .9s ease;
+  padding:max(20px,env(safe-area-inset-top)) 18px 40px;
+}
+body.u3{
+  background-image:
+    radial-gradient(rgba(0,0,0,.030) 1px,transparent 1.5px),
+    radial-gradient(rgba(0,0,0,.022) 1px,transparent 1.5px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.015) 0 1px,transparent 1px 3px);
+  background-size:22px 22px,34px 34px,auto;
+  background-position:0 0,11px 17px,0 0;
+}
+body.u6.u3{
+  background-image:
+    radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.5px),
+    radial-gradient(rgba(255,255,255,.022) 1px,transparent 1.5px);
+  background-size:22px 22px,34px 34px;
+  background-position:0 0,11px 17px;
+}
+.wrap{max-width:640px;margin:0 auto}
+.zh{font-family:var(--seal-font);font-weight:600}
+button{font-family:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,textarea{font-family:inherit;color:var(--ink);background:var(--card)}
+
+/* ============ masthead ============ */
+.mast{position:relative;padding:8px 0 22px}
+body.u4 .mast::before{
+  content:"";position:absolute;inset:-30px -40px 0 -40px;z-index:-1;
+  background:radial-gradient(ellipse 70% 90% at 18% 10%,rgba(25,26,28,.16),transparent 65%);
+  filter:blur(2px);
+}
+body.u6.u4 .mast::before{
+  background:radial-gradient(ellipse 70% 90% at 18% 10%,rgba(212,72,60,.16),transparent 65%);
+}
+body.u4 .mast h1{display:inline-block;position:relative}
+body.u4 .mast h1::after{
+  content:"";position:absolute;left:-8px;right:-16px;bottom:3px;height:17px;z-index:-1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 22' preserveAspectRatio='none'%3E%3Cpath d='M3 13 Q45 5 95 9 T216 7 L214 15 Q140 21 70 17 T4 18 Z' fill='%23191A1C' fill-opacity='.13'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+}
+body.u6.u4 .mast h1::after{
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 22' preserveAspectRatio='none'%3E%3Cpath d='M3 13 Q45 5 95 9 T216 7 L214 15 Q140 21 70 17 T4 18 Z' fill='%23D4483C' fill-opacity='.22'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+}
+body.u4 .sec-h .zh{font-weight:900;font-size:15px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.mast h1{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin-top:2px}
+.mast-sub{font-size:14px;color:var(--muted);margin-top:6px}
+.mast-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.head-seal{
+  display:none;width:58px;height:58px;flex-shrink:0;margin-top:6px;
+  background:var(--red);color:#F7EFE6;border-radius:10px;
+  transform:rotate(-4deg);place-items:center;
+  box-shadow:inset 0 0 0 4px rgba(247,239,230,.28),0 2px 0 rgba(0,0,0,.12);
+  font-family:var(--seal-font);font-size:30px;font-weight:900;
+}
+body.u6 .head-seal{box-shadow:inset 0 0 0 4px rgba(247,239,230,.28),0 0 26px rgba(212,72,60,.45)}
+body.u1 .head-seal{display:grid;animation:settle .5s ease}
+body.u5 .head-seal{box-shadow:inset 0 0 0 4px rgba(247,239,230,.28),0 0 0 2px var(--gold),0 2px 0 rgba(0,0,0,.12)}
+@keyframes settle{0%{transform:scale(1.5) rotate(-12deg);opacity:0}70%{transform:scale(.95) rotate(-2deg)}100%{transform:scale(1) rotate(-4deg);opacity:1}}
+.savenote{font-size:11px;color:var(--muted);min-height:14px;text-align:right;margin-top:4px}
+
+/* ============ sektioner ============ */
+.rule{border:0;border-top:1px solid var(--line);margin:26px 0;transition:all .9s ease}
+body.u3 .rule{
+  border:0;height:7px;
+  background-image:
+    repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8px),
+    linear-gradient(var(--line),var(--line)),
+    linear-gradient(var(--line),var(--line));
+  background-size:8px 7px,100% 1px,100% 1px;
+  background-position:0 0,0 0,0 100%;
+  background-repeat:repeat-x,no-repeat,no-repeat;
+}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.sec-h h2{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.sec-h .zh{display:none;font-size:13px;color:var(--accent)}
+body.u1 .sec-h .zh{display:inline}
+.sec-h .pin{font-size:12px;color:var(--muted);font-style:italic}
+body.u1 .sec-h .pin{display:none}
+
+/* ============ statistik ============ */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:14px 8px 12px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat .zhn{display:none;font-family:var(--seal-font);font-size:11px;color:var(--accent)}
+body.u2 .stat .zhn{display:block}
+.stat b{display:block;font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.stat.hot b{color:var(--accent)}
+body.u5 .stat.hot b{
+  color:var(--gold);
+  background:linear-gradient(100deg,#8F6F16,#E9C75E 38%,#A87E17 58%,#E9C75E 80%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.stat b.pulse{animation:pulse .6s ease}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+
+/* ============ dagens pass ============ */
+.today-card{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:20px;box-shadow:0 1px 0 rgba(0,0,0,.03);
+  transition:background-color .9s ease,border-color .9s ease;
+}
+body.u2 .today-card{border-radius:4px}
+body.u2 .today-card::before,body.u2 .today-card::after{
+  content:"";position:absolute;width:16px;height:16px;pointer-events:none;
+  border:2px solid var(--accent);
+}
+body.u2 .today-card::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+body.u2 .today-card::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+body.u5 .today-card::before,body.u5 .today-card::after{border-color:var(--gold)}
+.side-stamp{
+  display:none;position:absolute;top:-12px;right:18px;
+  writing-mode:vertical-rl;font-size:12px;letter-spacing:.3em;line-height:1;
+  color:#F7EFE6;background:var(--red);padding:9px 5px 11px;border-radius:3px 3px 5px 5px;
+  transform:rotate(1.5deg);
+  box-shadow:inset 0 0 0 2px rgba(247,239,230,.3),0 2px 3px rgba(0,0,0,.15);
+}
+body.u3 .side-stamp{display:block;animation:settle .5s ease}
+body.u3 .today-card{padding-top:42px}
+.task{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:transparent;border:0;border-top:1px solid var(--line);
+  padding:13px 2px;
+}
+.task:first-of-type{border-top:0;padding-top:2px}
+.tick{
+  width:26px;height:26px;flex-shrink:0;border-radius:6px;
+  border:2px solid var(--line);display:grid;place-items:center;
+  font-size:14px;font-weight:700;color:transparent;
+  transition:all .18s ease;
+}
+.task.on .tick{background:var(--accent);border-color:var(--accent);color:#F7EFE6;transform:rotate(-4deg)}
+.t-body{flex:1;min-width:0}
+.t-name{font-weight:600;font-size:15px}
+.t-name .zh{font-size:13px;color:var(--accent);margin-left:6px}
+.t-sub{font-size:12.5px;color:var(--muted)}
+.t-min{font-size:12px;color:var(--muted);flex-shrink:0}
+.min-row{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.min-row label{font-size:13.5px;font-weight:600}
+.stepper{display:flex;gap:6px;align-items:center}
+.stepper button{
+  border:1px solid var(--line);background:var(--paper);border-radius:8px;
+  padding:6px 14px;font-weight:700;font-size:14px;
+}
+.stepper input{
+  width:64px;text-align:center;border:1px solid var(--line);border-radius:8px;
+  padding:6px 4px;font-size:15px;font-weight:600;-moz-appearance:textfield;
+}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none}
+#note{
+  width:100%;margin-top:14px;border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;font-size:13.5px;resize:vertical;min-height:52px;background:var(--paper);
+}
+.done-line{display:none;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--accent);align-items:center;gap:8px}
+.done-line.show{display:flex;animation:settle .5s ease}
+.mini-seal{
+  width:34px;height:34px;background:var(--red);color:#F7EFE6;border-radius:6px;
+  display:grid;place-items:center;font-family:var(--seal-font);font-size:11px;font-weight:900;
+  line-height:1.05;text-align:center;transform:rotate(-5deg);
+  box-shadow:inset 0 0 0 2px rgba(247,239,230,.3);
+}
+
+/* ============ heatmap ============ */
+.hm-scroll{overflow-x:auto;padding-bottom:4px}
+.hm{display:flex;gap:4px}
+.hm-labels{display:flex;flex-direction:column;gap:4px;margin-right:4px}
+.hm-labels span{font-size:10px;color:var(--muted);height:15px;line-height:15px}
+.hm-col{display:flex;flex-direction:column;gap:4px}
+.hm-cell{width:15px;height:15px;border-radius:3px;background:var(--line)}
+body.u2 .hm-cell{border-radius:2px}
+.hm-cell.f{background:transparent}
+.hm-cell.l1{background:var(--h1)}.hm-cell.l2{background:var(--h2)}
+.hm-cell.l3{background:var(--h3)}.hm-cell.l4{background:var(--h4)}
+.hm-cell.td{box-shadow:0 0 0 1.5px var(--ink)}
+.hm-legend{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;color:var(--muted)}
+.hm-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* ============ minutgraf ============ */
+.bars{display:flex;align-items:flex-end;gap:5px;height:130px;border-bottom:1px solid var(--line);padding-bottom:1px}
+.bar{flex:1;position:relative;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px;transition:background-color .9s ease}
+.bar.zero{background:var(--line)}
+.bar.td{background:var(--accent-deep)}
+body.u4 .bar{border-radius:9px 14px 0 0/18px 8px 0 0;background:linear-gradient(180deg,var(--accent-deep),var(--accent) 60%)}
+body.u4 .bar.zero{background:var(--line);border-radius:3px 3px 0 0}
+body.u4 .bar.td{background:linear-gradient(180deg,#101112,var(--accent-deep) 60%)}
+body.u6.u4 .bar.td{background:linear-gradient(180deg,#F0B7AC,var(--accent) 60%)}
+body.u5 .bar.td{background:linear-gradient(180deg,#8F6F16,var(--gold) 60%)}
+.bar-x{display:flex;gap:5px;margin-top:6px}
+.bar-x span{flex:1;font-size:9.5px;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden}
+
+/* ============ ordförråd ============ */
+.voc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.voc-row input{
+  width:96px;text-align:center;border:1px solid var(--line);border-radius:10px;
+  padding:8px 4px;font-size:20px;font-weight:700;-moz-appearance:textfield;
+}
+.voc-row input::-webkit-outer-spin-button,.voc-row input::-webkit-inner-spin-button{-webkit-appearance:none}
+.voc-row .lbl{font-size:13px;color:var(--muted)}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600}
+.voc-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin:14px 0 6px}
+.pbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s ease,background-color .9s ease}
+body.u4 .pbar{border-radius:2px 8px 3px 7px}
+body.u4 .pbar i{border-radius:2px 8px 3px 7px;background:linear-gradient(90deg,var(--accent-deep),var(--accent))}
+
+/* ============ milstolpar ============ */
+.ms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:520px){.ms-grid{grid-template-columns:repeat(2,1fr)}}
+.ms{
+  border:1px solid var(--line);border-radius:12px;background:var(--card);
+  padding:14px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;
+  transition:border-color .3s ease,background-color .9s ease;
+}
+.ms.passed{border-color:var(--red)}
+body.u5 .ms.passed{border-color:var(--gold)}
+.ms-seal{
+  width:64px;height:64px;border-radius:10px;display:grid;place-items:center;
+  font-family:var(--seal-font);font-size:34px;font-weight:900;
+  border:2px dashed var(--line);color:var(--line);
+}
+.ms.passed .ms-seal{
+  border:0;background:var(--red);color:#F7EFE6;transform:rotate(-4deg);
+  box-shadow:inset 0 0 0 4px rgba(247,239,230,.28),0 2px 0 rgba(0,0,0,.1);
+}
+body.u5 .ms.passed .ms-seal{box-shadow:inset 0 0 0 4px rgba(247,239,230,.28),0 0 0 2px var(--gold)}
+.ms-name{font-size:13px;font-weight:700}
+.ms-name em{font-style:normal;color:var(--muted);font-weight:500}
+.ms-desc{font-size:11.5px;color:var(--muted);line-height:1.35;min-height:30px}
+.ms-btn{
+  border:0;background:var(--accent);color:#F7EFE6;border-radius:8px;
+  padding:7px 12px;font-size:12px;font-weight:700;width:100%;
+  transition:background-color .9s ease;
+}
+.ms-date{font-size:11.5px;color:var(--muted)}
+.ms-undo{background:none;border:0;font-size:11px;color:var(--muted);text-decoration:underline;padding:2px}
+.ms-unlock{font-size:10.5px;color:var(--accent);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+
+/* ============ footer ============ */
+.foot{margin-top:34px;font-size:12px;color:var(--muted)}
+.foot-motto{margin-bottom:12px}
+body.u5 .foot-motto::after{content:" · 祥云";font-family:var(--seal-font);color:var(--gold)}
+.foot-actions{display:flex;gap:14px;flex-wrap:wrap}
+.foot-actions button,.foot-actions label{
+  background:none;border:0;padding:0;font-size:12px;color:var(--muted);
+  text-decoration:underline;cursor:pointer;
+}
+#importFile{display:none}
+
+/* ============ ärlighetslås & nya moduler ============ */
+.start-btn{
+  width:100%;border:0;background:var(--accent);color:#F7EFE6;border-radius:10px;
+  padding:13px;font-size:15px;font-weight:700;margin-bottom:14px;
+  transition:background-color .9s ease;
+}
+.sess{font-size:12px;color:var(--muted);margin-bottom:10px}
+.task.locked{opacity:.45}
+.task.locked .tick{border-style:dashed}
+.lock-msg{display:none;font-size:12.5px;color:var(--red);font-weight:600;margin-top:10px}
+body.u6 .lock-msg{color:var(--accent)}
+.lock-msg.show{display:block;animation:fadein .2s ease}
+.shield-row{font-size:12px;color:var(--muted);padding:8px 2px 0}
+.hm-cell.sh{background:repeating-linear-gradient(45deg,var(--h2) 0 3px,var(--h1) 3px 6px)}
+.forecast{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.7}
+.forecast b{color:var(--ink)}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 6px;text-align:center;transition:border-color .3s ease,background-color .9s ease}
+.mini-s{width:44px;height:44px;margin:0 auto 6px;border-radius:8px;display:grid;place-items:center;font-size:22px;font-weight:900;border:2px dashed var(--line);color:var(--line)}
+.mini.got{border-color:var(--red)}
+.mini.got .mini-s{border:0;background:var(--red);color:#F7EFE6;transform:rotate(-4deg);box-shadow:inset 0 0 0 3px rgba(247,239,230,.28)}
+body.u5 .mini.got{border-color:var(--gold)}
+.mini-n{font-size:11px;font-weight:700}
+.mini-r{font-size:10px;color:var(--muted)}
+.big-seal.mini{width:92px;height:92px;font-size:48px;border-radius:12px}
+
+/* ============ celebration ============ */
+.ovl{
+  position:fixed;inset:0;z-index:50;background:rgba(15,10,9,.62);
+  display:grid;place-items:center;padding:24px;
+  animation:fadein .3s ease;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.ovl-card{
+  position:relative;background:var(--paper);border-radius:18px;padding:34px 28px 26px;
+  max-width:340px;width:100%;text-align:center;overflow:hidden;
+  animation:shake .5s ease .35s;
+}
+@keyframes shake{
+  0%,100%{transform:translate(0,0)}
+  40%{transform:translate(0,5px)}55%{transform:translate(-3px,-2px)}
+  70%{transform:translate(3px,2px)}85%{transform:translate(-2px,0)}
+}
+.big-seal{
+  width:130px;height:130px;margin:0 auto;border-radius:16px;
+  background:var(--red);color:#F7EFE6;display:grid;place-items:center;
+  font-family:var(--seal-font);font-size:72px;font-weight:900;
+  box-shadow:inset 0 0 0 7px rgba(247,239,230,.28),0 3px 0 rgba(0,0,0,.15);
+  animation:stamp .55s cubic-bezier(.2,1.4,.4,1) both;
+}
+@keyframes stamp{
+  0%{transform:scale(3) rotate(-16deg);opacity:0}
+  55%{transform:scale(.92) rotate(-2deg);opacity:1}
+  75%{transform:scale(1.06) rotate(-4deg)}
+  100%{transform:scale(1) rotate(-4deg)}
+}
+.ovl-card h3{margin-top:18px;font-size:24px;letter-spacing:-.01em}
+.ovl-card h3 .zh{color:var(--red)}
+.unlock-tag{
+  display:inline-block;margin-top:12px;font-size:11px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--red);
+  border:1px solid var(--red);border-radius:99px;padding:4px 12px;
+}
+.ovl-card p{margin-top:10px;font-size:14px;color:var(--muted);line-height:1.5}
+.ovl-btn{
+  margin-top:20px;background:var(--red);color:#F7EFE6;border:0;border-radius:10px;
+  padding:12px 26px;font-size:15px;font-weight:700;width:100%;
+}
+.confetti{position:fixed;top:-20px;z-index:51;pointer-events:none;border-radius:2px;animation:fall linear both}
+@keyframes fall{
+  to{transform:translateY(105vh) rotate(720deg);opacity:.9}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .confetti{display:none}
+}
+@media(max-width:420px){
+  .mast h1{font-size:36px}
+  .stat b{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- masthead -->
+  <header class="mast">
+    <div class="mast-row">
+      <div>
+        <div class="eyebrow">Studielogg · <span class="zh">学习记录</span></div>
+        <h1>Kinesiska</h1>
+        <div class="mast-sub" id="mastSub"></div>
+      </div>
+      <div class="head-seal zh">学</div>
+    </div>
+    <div class="savenote" id="saveNote"></div>
+  </header>
+
+  <!-- statistik -->
+  <div class="stats">
+    <div class="stat hot"><span class="zhn">一</span><b id="stStreak">0</b><span>streak</span></div>
+    <div class="stat"><span class="zhn">二</span><b id="stDays">0</b><span>pass</span></div>
+    <div class="stat"><span class="zhn">三</span><b id="stMin">0</b><span>minuter</span></div>
+    <div class="stat"><span class="zhn">四</span><b id="stAvg">0</b><span>snitt</span></div>
+  </div>
+  <div class="shield-row" id="shieldRow"></div>
+
+  <hr class="rule">
+
+  <!-- dagens pass -->
+  <section>
+    <div class="sec-h"><span class="zh">今天</span><h2>Dagens pass</h2><span class="pin">jīntiān</span></div>
+    <div class="today-card">
+      <span class="side-stamp zh" aria-hidden="true">日课</span>
+      <button class="start-btn" id="startBtn"><span class="zh">开始</span> · Starta dagens pass</button>
+      <div class="sess" id="sessInfo" hidden></div>
+      <button class="task" data-task="warmup" data-min="5">
+        <span class="tick">✓</span>
+        <span class="t-body"><span class="t-name">Uppvärmning<span class="zh">声调</span></span>
+        <span class="t-sub">Toner högt · spela in &amp; jämför</span></span>
+        <span class="t-min">~5 min</span>
+      </button>
+      <button class="task" data-task="review" data-min="10">
+        <span class="tick">✓</span>
+        <span class="t-body"><span class="t-name">Repetition<span class="zh">复习</span></span>
+        <span class="t-sub">Anki / HSK-kortlek</span></span>
+        <span class="t-min">~10 min</span>
+      </button>
+      <button class="task" data-task="newmat" data-min="10">
+        <span class="tick">✓</span>
+        <span class="t-body"><span class="t-name">Nytt material<span class="zh">新课</span></span>
+        <span class="t-sub">HelloChinese / lektion</span></span>
+        <span class="t-min">~10 min</span>
+      </button>
+
+      <div class="lock-msg" id="lockMsg"></div>
+
+      <div class="min-row">
+        <label for="minInput">Minuter idag</label>
+        <div class="stepper">
+          <button id="minDown" aria-label="Minska med 5 minuter">−5</button>
+          <input id="minInput" type="number" inputmode="numeric" min="0" value="0">
+          <button id="minUp" aria-label="Öka med 5 minuter">+5</button>
+        </div>
+      </div>
+
+      <textarea id="note" rows="2" placeholder="Anteckning – vad var svårt idag? Vilka toner strular? (valfritt)"></textarea>
+
+      <div class="done-line" id="doneLine">
+        <span class="mini-seal zh">今日<br>完成</span>
+        <span>加油! Alla delmoment klara – streaken lever.</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- heatmap -->
+  <section>
+    <div class="sec-h"><span class="zh">日历</span><h2>Studiekarta · 12 veckor</h2><span class="pin">rìlì</span></div>
+    <div class="hm-scroll"><div class="hm" id="heatmap"></div></div>
+    <div class="hm-legend">mindre
+      <i style="background:var(--line)"></i><i style="background:var(--h1)"></i>
+      <i style="background:var(--h2)"></i><i style="background:var(--h3)"></i>
+      <i style="background:var(--h4)"></i> mer
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- minutgraf -->
+  <section>
+    <div class="sec-h"><span class="zh">分钟</span><h2>Minuter · 14 dagar</h2><span class="pin">fēnzhōng</span></div>
+    <div class="bars" id="bars"></div>
+    <div class="bar-x" id="barX"></div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- framsteg & prognos -->
+  <section>
+    <div class="sec-h"><span class="zh">进度</span><h2>Framsteg &amp; prognos</h2><span class="pin">jìndù</span></div>
+    <div id="wkChart"></div>
+    <p class="forecast" id="forecast"></p>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ordförråd -->
+  <section>
+    <div class="sec-h"><span class="zh">词汇</span><h2>Ordförråd</h2><span class="pin">cíhuì</span></div>
+    <div class="voc-row">
+      <input id="vocInput" type="number" inputmode="numeric" min="0" value="0">
+      <span class="lbl">ord jag kan</span>
+      <button class="chip" data-add="1">+1</button>
+      <button class="chip" data-add="5">+5</button>
+      <button class="chip" data-add="10">+10</button>
+    </div>
+    <div class="voc-meta"><span id="vocLeft"></span><span id="vocPct"></span></div>
+    <div class="pbar"><i id="vocBar" style="width:0%"></i></div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- milstolpar -->
+  <section>
+    <div class="sec-h"><span class="zh">里程碑</span><h2>HSK-milstolpar</h2><span class="pin">lǐchéngbēi</span></div>
+    <div class="ms-grid" id="msGrid"></div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- sigillhyllan -->
+  <section>
+    <div class="sec-h"><span class="zh">印章</span><h2>Sigillhyllan</h2><span class="pin">yìnzhāng</span></div>
+    <div class="shelf" id="shelf"></div>
+  </section>
+
+  <!-- footer -->
+  <footer class="foot">
+    <div class="foot-motto">Konsekvens slår intensitet · 20 min varje dag räcker</div>
+    <div class="foot-actions">
+      <button id="exportBtn">Exportera data</button>
+      <label for="importFile">Importera data</label>
+      <input type="file" id="importFile" accept="application/json">
+      <button id="resetBtn">Nollställ allt</button>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+/* ================= data ================= */
+const KEY='kinesiska-tracker-v2';
+const HSK=[
+  {level:1,words:150, zh:'一',desc:'Grundfraser, presentera dig själv',
+   unlock:'Sigillet',udesc:'Rött bläck upplåst. Appen får sin cinnoberröda färg och ditt första sigill stämplas i sidhuvudet.'},
+  {level:2,words:300, zh:'二',desc:'Enkla vardagssamtal',
+   unlock:'Tecknen',udesc:'Kinesiska räkneord dyker upp i statistiken och Dagens pass får klassiska hörnornament.'},
+  {level:3,words:600, zh:'三',desc:'Riktiga samtal, enkel text',
+   unlock:'Rispapperet',udesc:'Bakgrunden får kornig rispappersstruktur, linjerna byts mot flätade bårder och Dagens pass får sin röda bokmärkesstämpel 日课.'},
+  {level:4,words:1200,zh:'四',desc:'CV-gångbar nivå',
+   unlock:'Tuschet',udesc:'En tuschsvans penslas in bakom rubriken, tuschlavering blöder in i sidhuvudet och grafens staplar får penseldragna toppar.'},
+  {level:5,words:2500,zh:'五',desc:'Nyheter & professionella samtal',
+   unlock:'Guldet',udesc:'Gulddetaljer på streak, sigill och graf. Du närmar dig mästarnivå.'},
+  {level:6,words:5000,zh:'六',desc:'Flytande i de flesta sammanhang',
+   unlock:'Lackrummet',udesc:'Fullständig transformation: mörkt lackträ, guld och rött. Hela resan från Stockholm till Beijing.'},
+];
+const TASKS=['warmup','review','newmat'];
+const WD=['må','ti','on','to','fr','lö','sö'];
+const TLOCK={warmup:3,review:12,newmat:20};
+const TLABEL={warmup:'~5 min',review:'~10 min',newmat:'~10 min'};
+const HOURS={1:40,2:120,3:300,4:600,5:1100,6:2200};
+const ACH=[
+  {id:'s7',  zh:'周', name:'Första veckan', req:'7 dagars streak',    test:s=>s.streak>=7},
+  {id:'s30', zh:'月', name:'Perfekt månad', req:'30 dagars streak',   test:s=>s.streak>=30},
+  {id:'s100',zh:'百', name:'Hundra dagar',  req:'100 dagars streak',  test:s=>s.streak>=100},
+  {id:'p25', zh:'勤', name:'Fliten',        req:'25 pass totalt',     test:s=>s.days>=25},
+  {id:'p100',zh:'恒', name:'Uthålligheten', req:'100 pass totalt',    test:s=>s.days>=100},
+  {id:'p250',zh:'志', name:'Viljan',        req:'250 pass totalt',    test:s=>s.days>=250},
+  {id:'m500',zh:'时', name:'Timmarna börjar',req:'500 min totalt',    test:s=>s.min>=500},
+  {id:'m1k', zh:'功', name:'Gongfu',        req:'1 000 min totalt',   test:s=>s.min>=1000},
+  {id:'m5k', zh:'万', name:'Femtusen',      req:'5 000 min totalt',   test:s=>s.min>=5000},
+];
+
+let data={days:{},vocab:0,hsk:{},ach:{},shields:0,shieldCredit:0};
+try{
+  const raw=localStorage.getItem(KEY);
+  if(raw){const p=JSON.parse(raw);
+    data={days:p.days||{},vocab:p.vocab||0,hsk:p.hsk||{},
+          ach:p.ach||{},shields:p.shields||0,shieldCredit:p.shieldCredit||0};}
+}catch(e){}
+
+let saveT=null;
+function save(){
+  const el=document.getElementById('saveNote');
+  el.textContent='Sparar …';
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>{
+    try{localStorage.setItem(KEY,JSON.stringify(data));el.textContent='Sparat ✓';}
+    catch(e){el.textContent='⚠ Kunde inte spara';}
+    setTimeout(()=>{if(el.textContent==='Sparat ✓')el.textContent='';},1600);
+  },350);
+}
+
+/* ================= datum ================= */
+const keyOf=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const todayKey=()=>keyOf(new Date());
+const shift=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmtShort=d=>`${WD[(d.getDay()+6)%7]} ${d.getDate()}/${d.getMonth()+1}`;
+const dayDone=e=>!!e&&(e.shielded||(e.minutes||0)>0||e.warmup||e.review||e.newmat);
+
+function calcStreak(){
+  let s=0,c=new Date();
+  if(!dayDone(data.days[keyOf(c)]))c=shift(c,-1);
+  while(dayDone(data.days[keyOf(c)])){s++;c=shift(c,-1);}
+  return s;
+}
+function statsNow(){
+  const entries=Object.values(data.days).filter(dayDone);
+  return {streak:calcStreak(),days:entries.length,
+          min:entries.reduce((t,e)=>t+(e.minutes||0),0)};
+}
+function elapsedMin(e){return e.start?Math.floor((Date.now()-e.start)/60000):0}
+
+/* skyddet lagas vid öppning: exakt en missad dag igår + skydd i lager → täcks */
+function repairShield(){
+  const yk=keyOf(shift(new Date(),-1)),y2k=keyOf(shift(new Date(),-2));
+  if(!dayDone(data.days[yk])&&dayDone(data.days[y2k])&&(data.shields||0)>0){
+    data.days[yk]={shielded:true,warmup:false,review:false,newmat:false,minutes:0,note:'(streakskydd)'};
+    data.shields--;
+    save();
+    pushCel(`<div class="ovl-card"><div class="big-seal mini zh">护</div><h3>Streaken räddad</h3><p>Du missade igår, men ett streakskydd gick automatiskt in och täckte dagen. ${data.shields} skydd kvar.</p><button class="ovl-btn">继续 · Fortsätt</button></div>`);
+  }
+}
+function checkProgress(){
+  const s=statsNow();
+  ACH.forEach(a=>{
+    if(!data.ach[a.id]&&a.test(s)){
+      data.ach[a.id]=todayKey();
+      pushCel(`<div class="ovl-card"><div class="big-seal mini zh">${a.zh}</div><h3>${a.name}</h3><p>${a.req} – ett nytt sigill stämplas in på hyllan.</p><button class="ovl-btn">继续 · Fortsätt</button></div>`);
+    }
+  });
+  const blocks=Math.floor(s.streak/30);
+  if(blocks>(data.shieldCredit||0)){
+    const gain=blocks-(data.shieldCredit||0);
+    data.shieldCredit=blocks;
+    const before=data.shields||0;
+    data.shields=Math.min(2,before+gain);
+    if(data.shields>before)
+      pushCel(`<div class="ovl-card"><div class="big-seal mini zh">护</div><h3>Streakskydd förtjänat!</h3><p>En perfekt månad – 30 dagar i rad. Skyddet räddar automatiskt streaken om du missar en enda dag. Du kan lagra max 2.</p><button class="ovl-btn">继续 · Fortsätt</button></div>`);
+    save();
+  } else if(blocks<(data.shieldCredit||0)){data.shieldCredit=blocks;save();}
+  renderShieldRow();renderShelf();
+}
+let lockT=null;
+function lockMsg(t){
+  const el=document.getElementById('lockMsg');
+  el.textContent=t;el.classList.add('show');
+  clearTimeout(lockT);lockT=setTimeout(()=>el.classList.remove('show'),4500);
+}
+function todayEntry(){
+  const k=todayKey();
+  if(!data.days[k])data.days[k]={warmup:false,review:false,newmat:false,minutes:0,note:''};
+  return data.days[k];
+}
+
+/* ================= tema ================= */
+function passedCount(){return HSK.filter(l=>data.hsk[l.level]&&data.hsk[l.level].passed).length}
+function applyTheme(){
+  const n=passedCount();
+  for(let i=1;i<=6;i++)document.body.classList.toggle('u'+i,n>=i);
+  document.querySelector('meta[name="theme-color"]').setAttribute('content',n>=6?'#171114':'#F4F4F1');
+}
+
+/* ================= render ================= */
+function renderMast(){
+  const next=HSK.find(l=>!(data.hsk[l.level]&&data.hsk[l.level].passed));
+  const d=new Date().toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('mastSub').textContent=next?`${d} · nästa mål: HSK ${next.level}`:`${d} · alla nivåer klarade 通过`;
+}
+let lastStreak=null;
+function renderStats(){
+  const entries=Object.values(data.days).filter(dayDone);
+  const tot=entries.reduce((s,e)=>s+(e.minutes||0),0);
+  const streak=calcStreak();
+  const el=document.getElementById('stStreak');
+  el.textContent=streak;
+  if(lastStreak!==null&&streak>lastStreak){el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse');}
+  lastStreak=streak;
+  document.getElementById('stDays').textContent=entries.length;
+  document.getElementById('stMin').textContent=tot;
+  document.getElementById('stAvg').textContent=entries.length?Math.round(tot/entries.length):0;
+}
+function renderToday(){
+  const e=todayEntry();
+  const started=!!e.start;
+  const el=elapsedMin(e);
+  document.getElementById('startBtn').hidden=started;
+  const si=document.getElementById('sessInfo');
+  if(started){
+    si.hidden=false;
+    const t=new Date(e.start);
+    si.textContent=`Passet startat ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} · ${el} min sedan`;
+  }else{si.hidden=true;}
+  document.querySelectorAll('.task').forEach(btn=>{
+    const id=btn.dataset.task;
+    const on=!!e[id];
+    const locked=!on&&(!started||el<TLOCK[id]);
+    btn.classList.toggle('on',on);
+    btn.classList.toggle('locked',locked);
+    const lbl=btn.querySelector('.t-min');
+    if(on||!locked)lbl.textContent=TLABEL[id];
+    else if(!started)lbl.textContent='🔒';
+    else lbl.textContent=`🔒 ${TLOCK[id]-el} min`;
+  });
+  const mi=document.getElementById('minInput');
+  if(document.activeElement!==mi)mi.value=e.minutes||0;
+  const no=document.getElementById('note');
+  if(document.activeElement!==no)no.value=e.note||'';
+  const all=TASKS.every(t=>e[t]);
+  document.getElementById('doneLine').classList.toggle('show',all);
+}
+function renderHeatmap(){
+  const wrap=document.getElementById('heatmap');
+  wrap.innerHTML='';
+  const lab=document.createElement('div');lab.className='hm-labels';
+  ['må','','on','','fr','','sö'].forEach(w=>{const s=document.createElement('span');s.textContent=w;lab.appendChild(s)});
+  wrap.appendChild(lab);
+  const today=new Date();
+  const monday=shift(today,-((today.getDay()+6)%7));
+  const start=shift(monday,-77);
+  const tk=todayKey();
+  for(let w=0;w<12;w++){
+    const col=document.createElement('div');col.className='hm-col';
+    for(let d=0;d<7;d++){
+      const date=shift(start,w*7+d);
+      const k=keyOf(date);
+      const e=data.days[k];
+      const cell=document.createElement('div');
+      cell.className='hm-cell';
+      if(date>today){cell.classList.add('f');}
+      else{
+        const m=e?(e.minutes||0):0;
+        if(e&&e.shielded){
+          cell.classList.add('sh');
+          cell.title=`${fmtShort(date)}: streakskydd`;
+        }else{
+          if(dayDone(e)){
+            cell.classList.add(m>=30?'l4':m>=20?'l3':m>=10?'l2':'l1');
+          }
+          cell.title=`${fmtShort(date)}: ${m} min`;
+        }
+      }
+      if(k===tk)cell.classList.add('td');
+      col.appendChild(cell);
+    }
+    wrap.appendChild(col);
+  }
+}
+function renderBars(){
+  const bars=document.getElementById('bars'),bx=document.getElementById('barX');
+  bars.innerHTML='';bx.innerHTML='';
+  const arr=[];
+  for(let i=13;i>=0;i--){
+    const d=shift(new Date(),-i);
+    const e=data.days[keyOf(d)];
+    arr.push({d,m:e?(e.minutes||0):0,today:i===0});
+  }
+  const max=Math.max(30,...arr.map(a=>a.m));
+  arr.forEach((a,i)=>{
+    const b=document.createElement('div');
+    b.className='bar'+(a.m===0?' zero':'')+(a.today?' td':'');
+    b.style.height=Math.max(2,Math.round(a.m/max*100))+'%';
+    b.title=`${fmtShort(a.d)}: ${a.m} min`;
+    bars.appendChild(b);
+    const s=document.createElement('span');
+    s.textContent=i%2===1?a.d.getDate():'';
+    bx.appendChild(s);
+  });
+}
+function renderVocab(){
+  const vi=document.getElementById('vocInput');
+  if(document.activeElement!==vi)vi.value=data.vocab;
+  const next=HSK.find(l=>!(data.hsk[l.level]&&data.hsk[l.level].passed));
+  const target=next?next.words:5000;
+  const pct=Math.min(100,Math.round(data.vocab/target*100));
+  document.getElementById('vocLeft').textContent=next
+    ?`${Math.max(0,target-data.vocab)} ord kvar till HSK ${next.level}`
+    :'Alla HSK-nivåer klarade 🎉';
+  document.getElementById('vocPct').textContent=pct+'%';
+  document.getElementById('vocBar').style.width=pct+'%';
+}
+function renderMs(){
+  const g=document.getElementById('msGrid');
+  g.innerHTML='';
+  HSK.forEach(l=>{
+    const st=data.hsk[l.level]||{};
+    const div=document.createElement('div');
+    div.className='ms'+(st.passed?' passed':'');
+    div.innerHTML=`
+      <div class="ms-seal zh">${l.zh}</div>
+      <div class="ms-name">HSK ${l.level} <em>· ${l.words} ord</em></div>
+      <div class="ms-desc">${st.passed?'Klarad '+st.date:l.desc}</div>
+      <div class="ms-unlock">${st.passed?'✦ '+l.unlock+' upplåst':'Låser upp: '+l.unlock}</div>
+      ${st.passed
+        ?'<button class="ms-undo" data-undo="'+l.level+'">ångra</button>'
+        :'<button class="ms-btn" data-pass="'+l.level+'">Markera klarad</button>'}
+    `;
+    g.appendChild(div);
+  });
+}
+function renderShieldRow(){
+  const n=data.shields||0,s=calcStreak();
+  const nextAt=((data.shieldCredit||0)+1)*30;
+  const icons=n>0?'护'.repeat(n):'—';
+  const txt=n>=2
+    ?`<span class="zh" style="color:var(--accent)">${icons}</span> 2/2 streakskydd (max) · räddar automatiskt en missad dag`
+    :`<span class="zh" style="color:var(--accent)">${icons}</span> ${n}/2 streakskydd · nästa vid ${nextAt} dagars streak (${Math.max(0,nextAt-s)} kvar)`;
+  document.getElementById('shieldRow').innerHTML=txt;
+}
+function renderShelf(){
+  const g=document.getElementById('shelf');g.innerHTML='';
+  ACH.forEach(a=>{
+    const d=data.ach[a.id];
+    const div=document.createElement('div');
+    div.className='mini'+(d?' got':'');
+    div.innerHTML=`<div class="mini-s zh">${a.zh}</div><div class="mini-n">${a.name}</div><div class="mini-r">${d?'Stämplad '+d:a.req}</div>`;
+    g.appendChild(div);
+  });
+}
+function renderWeek(){
+  const today=new Date();
+  const monday=shift(today,-((today.getDay()+6)%7));
+  const sums=[];
+  for(let w=11;w>=0;w--){
+    const s=shift(monday,-7*w);let sum=0;
+    for(let d=0;d<7;d++){const e=data.days[keyOf(shift(s,d))];sum+=e?(e.minutes||0):0;}
+    sums.push({start:s,sum});
+  }
+  const max=Math.max(60,...sums.map(x=>x.sum));
+  const W=320,H=112,P=10;
+  const x=i=>P+i*(W-2*P)/11;
+  const y=v=>H-14-(v/max)*(H-2*P-18);
+  let line='',area=`M${x(0)} ${H-14}`;
+  sums.forEach((s,i)=>{line+=(i?'L':'M')+x(i).toFixed(1)+' '+y(s.sum).toFixed(1)+' ';area+=`L${x(i).toFixed(1)} ${y(s.sum).toFixed(1)} `;});
+  area+=`L${x(11).toFixed(1)} ${H-14} Z`;
+  const avg=sums.reduce((a,b)=>a+b.sum,0)/12;
+  const dots=sums.map((s,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(s.sum).toFixed(1)}" r="${i===11?3.5:2.5}" fill="currentColor"><title>Vecka ${s.start.getDate()}/${s.start.getMonth()+1}: ${s.sum} min</title></circle>`).join('');
+  const labels=sums.map((s,i)=>(i%4===0||i===11)?`<text x="${x(i).toFixed(1)}" y="${H-2}" font-size="7.5" text-anchor="middle" fill="var(--muted)">${s.start.getDate()}/${s.start.getMonth()+1}</text>`:'').join('');
+  document.getElementById('wkChart').innerHTML=
+    `<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block;color:var(--accent)" role="img" aria-label="Minuter per vecka, tolv veckor">
+      <path d="${area}" fill="currentColor" opacity=".13"/>
+      <path d="${line}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <line x1="${P}" x2="${W-P}" y1="${y(avg).toFixed(1)}" y2="${y(avg).toFixed(1)}" stroke="var(--muted)" stroke-dasharray="3 4" stroke-width="1"/>
+      <text x="${W-P}" y="${(y(avg)-4).toFixed(1)}" font-size="7.5" text-anchor="end" fill="var(--muted)">snitt ${Math.round(avg)} min/v</text>
+      ${dots}${labels}
+    </svg>`;
+}
+function renderForecast(){
+  const el=document.getElementById('forecast');
+  const next=HSK.find(l=>!(data.hsk[l.level]&&data.hsk[l.level].passed));
+  if(!next){el.innerHTML='Alla nivåer klarade – prognosen har gjort sitt. 万岁!';return;}
+  let sum=0;
+  for(let i=0;i<28;i++){const e=data.days[keyOf(shift(new Date(),-i))];sum+=e?(e.minutes||0):0;}
+  const pace=sum/28;
+  const tot=Object.values(data.days).reduce((s,e)=>s+(e.minutes||0),0);
+  const remain=HOURS[next.level]*60-tot;
+  if(remain<=0){
+    el.innerHTML=`Du har loggat mer tid än riktmärket för HSK ${next.level} (~${HOURS[next.level]} h) – dags att boka provet!`;return;
+  }
+  if(pace<3){
+    el.innerHTML=`För lite data än. Logga ett par veckor så räknar jag ut när du når HSK ${next.level} i din takt. Grovt riktmärke: ~${HOURS[next.level]} h total studietid.`;return;
+  }
+  const f=d=>d.toLocaleDateString('sv-SE',{day:'numeric',month:'short',year:'numeric'});
+  const d1=shift(new Date(),Math.ceil(remain/pace));
+  const d2=shift(new Date(),Math.ceil(remain/(pace+10)));
+  el.innerHTML=
+    `Snitt senaste 28 dagarna: <b>${pace.toFixed(1)} min/dag</b> · riktmärke för HSK ${next.level}: ~${HOURS[next.level]} h total studietid (grov uppskattning).<br>`+
+    `I nuvarande takt: <b>HSK ${next.level} omkring ${f(d1)}</b><br>`+
+    `Med +10 min/dag: <b>${f(d2)}</b>`;
+}
+function renderAll(){
+  applyTheme();renderMast();renderStats();renderToday();
+  renderHeatmap();renderBars();renderWeek();renderForecast();
+  renderVocab();renderMs();renderShieldRow();renderShelf();
+}
+
+/* ================= celebration ================= */
+function confettiBurst(n){
+  n=n||80;
+  const colors=['#B3271E','#C19A2E','#191A1C','#E8DFCF','#8C1D15'];
+  for(let i=0;i<n;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    const size=5+Math.random()*8;
+    c.style.width=size+'px';
+    c.style.height=size*(.6+Math.random()*.8)+'px';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(1.8+Math.random()*1.6)+'s';
+    c.style.animationDelay=(Math.random()*.6)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4200);
+  }
+}
+const celQ=[];let celOpen=false;
+function pushCel(html,big){
+  celQ.push({html,big});
+  if(!celOpen)nextCel();
+}
+function nextCel(){
+  const item=celQ.shift();
+  if(!item){celOpen=false;return;}
+  celOpen=true;
+  confettiBurst(item.big?80:32);
+  const ovl=document.createElement('div');
+  ovl.className='ovl';ovl.innerHTML=item.html;
+  document.body.appendChild(ovl);
+  ovl.querySelector('.ovl-btn').addEventListener('click',()=>{ovl.remove();nextCel();});
+}
+function celebrate(l){
+  pushCel(`
+    <div class="ovl-card">
+      <div class="big-seal zh">${l.zh}</div>
+      <h3>HSK ${l.level} <span class="zh">通过</span>!</h3>
+      <div class="unlock-tag">✦ Upplåst: ${l.unlock}</div>
+      <p>${l.udesc}</p>
+      <button class="ovl-btn">继续 · Fortsätt</button>
+    </div>`,true);
+}
+
+/* ================= events ================= */
+function refresh(){
+  renderStats();renderToday();renderHeatmap();renderBars();
+  renderWeek();renderForecast();checkProgress();
+}
+document.getElementById('startBtn').addEventListener('click',()=>{
+  const e=todayEntry();
+  if(!e.start){e.start=Date.now();save();renderToday();}
+});
+setInterval(renderToday,20000);
+
+document.querySelectorAll('.task').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const e=todayEntry();
+    const id=btn.dataset.task,m=parseInt(btn.dataset.min);
+    const on=!e[id];
+    if(on){
+      if(!e.start){lockMsg('Ärlighetslåset: starta dagens pass först – knappen ovanför.');return;}
+      const el=elapsedMin(e);
+      if(el<TLOCK[id]){lockMsg(`Ärlighetslåset: det här momentet låses upp om ${TLOCK[id]-el} min. Gå och plugga så länge.`);return;}
+      const wouldAll=TASKS.every(t=>t===id?true:!!e[t]);
+      if(wouldAll&&(e.note||'').trim().length<20){
+        lockMsg('Kvitto krävs: skriv minst en rad i anteckningen om vad du faktiskt gjorde idag.');
+        document.getElementById('note').focus();
+        return;
+      }
+    }
+    e[id]=on;
+    e.minutes=Math.max(0,(e.minutes||0)+(on?m:-m));
+    save();refresh();
+  });
+});
+document.getElementById('minDown').addEventListener('click',()=>{
+  const e=todayEntry();e.minutes=Math.max(0,(e.minutes||0)-5);
+  save();refresh();
+});
+document.getElementById('minUp').addEventListener('click',()=>{
+  const e=todayEntry();e.minutes=(e.minutes||0)+5;
+  save();refresh();
+});
+document.getElementById('minInput').addEventListener('input',ev=>{
+  const e=todayEntry();e.minutes=Math.max(0,parseInt(ev.target.value)||0);
+  save();renderStats();renderHeatmap();renderBars();renderWeek();renderForecast();checkProgress();
+});
+document.getElementById('note').addEventListener('input',ev=>{
+  todayEntry().note=ev.target.value;save();
+});
+document.getElementById('vocInput').addEventListener('input',ev=>{
+  data.vocab=Math.max(0,Math.min(99999,parseInt(ev.target.value)||0));
+  save();renderVocab();
+});
+document.querySelectorAll('.chip').forEach(b=>{
+  b.addEventListener('click',()=>{
+    data.vocab=Math.min(99999,data.vocab+parseInt(b.dataset.add));
+    save();renderVocab();
+  });
+});
+document.getElementById('msGrid').addEventListener('click',ev=>{
+  const pass=ev.target.dataset.pass,undo=ev.target.dataset.undo;
+  if(pass){
+    const lvl=parseInt(pass);
+    data.hsk[lvl]={passed:true,date:todayKey()};
+    save();renderAll();
+    celebrate(HSK.find(h=>h.level===lvl));
+  }else if(undo){
+    data.hsk[parseInt(undo)]={passed:false,date:null};
+    save();renderAll();
+  }
+});
+document.getElementById('exportBtn').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='kinesiska-data.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+document.getElementById('importFile').addEventListener('change',ev=>{
+  const f=ev.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const p=JSON.parse(r.result);
+      if(typeof p!=='object'||!p.days)throw new Error('fel format');
+      data={days:p.days||{},vocab:p.vocab||0,hsk:p.hsk||{},
+            ach:p.ach||{},shields:p.shields||0,shieldCredit:p.shieldCredit||0};
+      save();renderAll();checkProgress();
+    }catch(e){alert('Kunde inte läsa filen – är det en export från trackern?');}
+  };
+  r.readAsText(f);
+  ev.target.value='';
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!confirm('Nollställa ALL data? Det går inte att ångra.'))return;
+  data={days:{},vocab:0,hsk:{},ach:{},shields:0,shieldCredit:0};
+  save();renderAll();
+});
+
+repairShield();
+renderAll();
+checkProgress();
+
+</script>
+</body>
+</html>
